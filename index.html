@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sister</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    color:white;
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    z-index:10;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    animation: glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.2rem;
+    margin:10px 0;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 25px yellow; }
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    animation: float 10s linear infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:70px;
+    background:white;
+    left:50%;
+    top:80px;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    100%{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎂 Happy Birthday Sister 🎂</h1>
+
+    <p>Dear <b>Nur Shazbina Parbin</b>,</p>
+
+    <p>
+        May your life be filled with happiness,
+        success, good health and beautiful memories. 🌸
+    </p>
+
+    <p>Enjoy your special day! 🎉🎁❤️</p>
+
+    <button class="btn" onclick="showWish()">Click Here 💖</button>
+</div>
+
+<script>
+function showWish(){
+    alert("Happy Birthday! 🎂🎉 Wishing you endless happiness and success. 💖");
+}
+
+const colors = ["#ff4d6d","#ffd60a","#4cc9f0","#9d4edd","#06d6a0"];
+
+for(let i=0;i<20;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.background=colors[Math.floor(Math.random()*colors.length)];
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(8+Math.random()*8)+"s";
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
